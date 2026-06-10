@@ -22,6 +22,6 @@ void displayQueue(Queue *queue);
 
 int isQEmpty(Queue *queue);
 int isQHasMax(Queue *queue);
-int isQSizeValid(Queue *queue);
+int isQSizeInvalid(Queue *queue);
 
 #endif

@@ -17,7 +17,7 @@ void initQueueWithMax(Queue *queue, int max){
 }
 
 void entryQueue(Queue *queue, int value){
-    if (!isQSizeValid(queue)) {
+    if (!isQSizeInvalid(queue)) {
         printf("Error entry value: %d, the queue is full\n", value);
         return;
     }
@@ -95,7 +95,7 @@ int isQHasMax(Queue *queue){
     return queue->max > 0;
 }
 
-int isQSizeValid(Queue *queue){
+int isQSizeInvalid(Queue *queue){
     if (isQHasMax(queue)) {
         return queue->size < queue->max;
     } else {
