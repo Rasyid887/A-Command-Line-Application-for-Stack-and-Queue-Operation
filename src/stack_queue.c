@@ -29,25 +29,30 @@ int findDS(NamedLinearDS *DS, int *DS_size, char name[]){
     return -1;
 }
 
-void push(NamedLinearDS *DS, int *DS_size, char name[], int value){
+void push(NamedLinearDS *DS, int *DS_size, char name[], int value){ 
+    if (value == 0) {
+        puts("Error: invalid value");
+        return;
+    }
+    
     int index = findDS(DS, DS_size, name);
 
     if (index == -1) {
-        puts("Invalid process: Data structure not found");
+        puts("Error: invalid data structure's name");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
     
     if (!isSizeValid(ds)) {
-        printf("Invalid size: Error entry value %d.\n", value);
+        printf("Error: data structure is full, can't entry value %d\n", value);
         return;
     }
 
     Node *node = malloc(sizeof(Node));
 
     if (node == NULL) {
-        puts("Invalid process: Error creating malloc.");
+        puts("Error: invalid process in creating malloc.");
         return;
     }
 
@@ -81,14 +86,14 @@ void pop(NamedLinearDS *DS, int *DS_size, char name[], int value){
     int index = findDS(DS, DS_size, name);
 
     if (index == -1) {
-        puts("Invalid process: Data structure not found");
+        puts("Error: invalid data structure's name");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
 
     if (isEmpty(ds)) {
-        puts("Invalid process: Empty data.");
+        puts("Error: empty data");
         return;
     }
     
@@ -107,14 +112,14 @@ void peek(NamedLinearDS *DS, int *DS_size, char name[], int value){
     int index = findDS(DS, DS_size, name);
 
     if (index == -1) {
-        puts("Invalid process: Data structure not found");
+        puts("Error: invalid data structure's name");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
 
     if (isEmpty(ds)) {
-        puts("Invalid process: Empty data.");
+        puts("Error: empty data");
         return;
     }
 
@@ -127,14 +132,14 @@ void display(NamedLinearDS *DS, int *DS_size, char name[], int value){
     int index = findDS(DS, DS_size, name);
 
     if (index == -1) {
-        puts("Invalid process: Data structure not found");
+        puts("Error: invalid data structure's name");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
     
     if (isEmpty(ds)) {
-        puts("Invalid process: Empty data.");
+        puts("Error: empty data");
         return;
     }
     
@@ -151,18 +156,20 @@ void display(NamedLinearDS *DS, int *DS_size, char name[], int value){
 void initStack(NamedLinearDS *DS, int *DS_size, char name[], int value){
     (void)value;
 
-    if (*DS_size >= 20) {
-        puts("Invalid process: Stack memory is full");
+    //TODO: tambah error jika semisal namanya sudah ada
+
+    if (*DS_size >= MAX_DS_SIZE) {
+        puts("Error: stack memory is full");
         return;
     }
 
     LinearDS *stack = malloc(sizeof(LinearDS));
-    
+     
     if (stack == NULL) {
-        puts("Invalid process: Error creating malloc");
+        puts("Error: invalid process in creating malloc.");
         return;
     }
-    
+
     stack->size = 0;
     stack->sizeMax = 0;
     stack->head = NULL;
@@ -175,28 +182,111 @@ void initStack(NamedLinearDS *DS, int *DS_size, char name[], int value){
     (*DS_size)++;
 }
 
-/*TODO: to be update
-void initStackWithMax(LinearDS *data, int sizeMax){
-    data->size = 0;
-    data->sizeMax = sizeMax;
-    data->head = NULL;
-    data->tail = NULL;
-    data->isStack = 1;
+void initStackWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value){
+    if (*DS_size >= MAX_DS_SIZE) {
+        puts("Error: stack memory is full");
+        return;
+    }
+
+    if (value == 0) {
+        puts("Error: invalid value");
+        return;
+    }
+
+    LinearDS *stack = malloc(sizeof(LinearDS));
+    
+    if (stack == NULL) {
+        puts("Error: invalid process in creating malloc.");
+        return;
+    }
+    
+    stack->size = 0;
+    stack->sizeMax = value;
+    stack->head = NULL;
+    stack->tail = NULL;
+    stack->isStack = 1;
+    
+    strcpy(DS[*DS_size].name, name);
+    DS[*DS_size].ds = stack;
+
+    (*DS_size)++;    
 }
 
-void initQueue(LinearDS *data){
-    data->size = 0;
-    data->sizeMax = 0;
-    data->head = NULL;
-    data->tail = NULL;
-    data->isStack = 0;
+void initQueue(NamedLinearDS *DS, int *DS_size, char name[], int value){
+    (void)value;
+
+    if (*DS_size >= MAX_DS_SIZE) {
+        puts("Error: queue memory is full");
+        return;
+    }
+
+    LinearDS *queue = malloc(sizeof(LinearDS));
+     
+    if (queue == NULL) {
+        puts("Error: invalid process in creating malloc.");
+        return;
+    }
+
+    queue->size = 0;
+    queue->sizeMax = 0;
+    queue->head = NULL;
+    queue->tail = NULL;
+    queue->isStack = 0;
+    
+    strcpy(DS[*DS_size].name, name);
+    DS[*DS_size].ds = queue;
+
+    (*DS_size)++;
 }
 
-void initQueueWithMax(LinearDS *data, int sizeMax){
-    data->size = 0;
-    data->sizeMax = sizeMax;
-    data->head = NULL;
-    data->tail = NULL;
-    data->isStack = 0;
+void initQueueWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value){
+    if (*DS_size >= MAX_DS_SIZE) {
+        puts("Error: queue memory is full");
+        return;
+    }
+
+    if (value == 0) {
+        puts("Error: invalid value");
+        return;
+    }
+
+    LinearDS *queue = malloc(sizeof(LinearDS));
+     
+    if (queue == NULL) {
+        puts("Error: invalid process in creating malloc.");
+        return;
+    }
+
+    queue->size = 0;
+    queue->sizeMax = value;
+    queue->head = NULL;
+    queue->tail = NULL;
+    queue->isStack = 0;
+    
+    strcpy(DS[*DS_size].name, name);
+    DS[*DS_size].ds = queue;
+
+    (*DS_size)++;
 }
-*/
+
+void del(NamedLinearDS *DS, int *DS_size, char name[], int value){
+    int index = findDS(DS, DS_size, name);
+
+    if (index == -1) {
+        puts("Error: invalid data structure's name");
+        return;
+    }
+
+    LinearDS *ds = DS[index].ds;
+
+    while (!isEmpty(ds)) {
+        pop(DS, DS_size, name, value);
+    }
+
+    free(ds);
+
+    DS[index].name[0] = '\0';
+    DS[index].ds = NULL;
+
+    //TODO: butuh fungsi buat mengganti stackDS_size menjadi yang digunakan sekarang. Lalu memberi satu sinyal sehingga ketika init nanti ditentukan apakah dikembalikan ke DS_size seharusnya atau melakukan ++
+}

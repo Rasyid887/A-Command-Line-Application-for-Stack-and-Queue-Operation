@@ -36,12 +36,13 @@ void display(NamedLinearDS *DS, int *DS_size, char name[], int value);
 /* Stack */
 
 void initStack(NamedLinearDS *DS, int *DS_size, char name[], int value);
-/*
 void initStackWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value);
-*/
+
 /* Queue */
-/*
-void initQueue(LinearDS *queue);
-void initQueueWithMax(LinearDS *queue, int sizeMax);
-*/
+
+void initQueue(NamedLinearDS *DS, int *DS_size, char name[], int value);
+void initQueueWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value);
+
+void del(NamedLinearDS *DS, int *DS_size, char name[], int value);
+
 #endif

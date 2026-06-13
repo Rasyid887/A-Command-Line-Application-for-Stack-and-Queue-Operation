@@ -11,10 +11,10 @@ NamedCommand commands[] = {
     {"peek", peek},
     {"display", display},
     {"initStack", initStack},
-    //{"initStackWithMax", initStackWithMax},
-    //{"initQueue", initQueue},
-    //{"initQueueWithMax", initQueueWithMax},
-    //TODO: func delete
+    {"initStackWithMax", initStackWithMax},
+    {"initQueue", initQueue},
+    {"initQueueWithMax", initQueueWithMax},
+    {"delete", del},
 };
 
 int sizeCommands = sizeof(commands) / sizeof(commands[0]);
@@ -28,9 +28,27 @@ void initCLI(){
 }
 
 void exitCLI(int *isExit){
-    *isExit = 1;
+    char exitCommand[10];
+    
+EXIT:
+    printf("Are you sure? (Y/n) ");
+    fgets(exitCommand, sizeof(exitCommand), stdin);
+    exitCommand[strcspn(exitCommand, "\n")] = '\0';
 
-    //TODO: munculkan pertanyaan dan thank you
+    if ((strcmp(exitCommand, "Y") == 0) || (strcmp(exitCommand, "y") == 0)) {
+        puts("\nThank You!\n");
+        
+        *isExit = 1;
+    } else if ((strcmp(exitCommand, "N") == 0) || (strcmp(exitCommand, "n") == 0)) {
+        return;
+    } else {
+        puts("Invalid input");
+        goto EXIT;
+    }    
+}
+
+void byeCLI(int *isExit){
+    *isExit = 1;
 }
 
 void parseCLI(char command[], int *argc, char *argv[]){
@@ -48,6 +66,7 @@ void parseCLI(char command[], int *argc, char *argv[]){
 void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size){
     int argc = 0;
     int value = 0;
+    int sign = 0;
     char *argv[10];
     
     parseCLI(command, &argc, argv);
@@ -59,12 +78,17 @@ void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size){
     for (int i = 0; i < sizeCommands; i++) {
         if (strcmp(commands[i].name, argv[0]) == 0) {
             commands[i].func(DS, DS_size, argv[1], value);
+            sign = 1;
         }
     }
 
     if (strcmp(argv[0], "exit") == 0) {
         exitCLI(isExit);
+    } else if (strcmp(argv[0], "bye") == 0) {
+        byeCLI(isExit);
+    } else if (!sign) {
+        puts("Error: invalid command");
+    } else {
+        printf(">> ");
     }
-
-    printf(">> ");
 }
