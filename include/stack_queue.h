@@ -28,21 +28,21 @@ int isSizeValid(LinearDS *data);
 
 int findDS(NamedLinearDS *DS, int *DS_size, char name[]);
 
-void push(NamedLinearDS *DS, int *DS_size, char name[], int value);
-void pop(NamedLinearDS *DS, int *DS_size, char name[], int value);
-void peek(NamedLinearDS *DS, int *DS_size, char name[], int value);
-void display(NamedLinearDS *DS, int *DS_size, char name[], int value);
+void push(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
+void pop(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
+void peek(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
+void display(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
 
 /* Stack */
 
-void initStack(NamedLinearDS *DS, int *DS_size, char name[], int value);
-void initStackWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value);
+void initStack(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
+void initStackWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
 
 /* Queue */
 
-void initQueue(NamedLinearDS *DS, int *DS_size, char name[], int value);
-void initQueueWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value);
+void initQueue(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
+void initQueueWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
 
-void del(NamedLinearDS *DS, int *DS_size, char name[], int value);
+void del(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex);
 
 #endif

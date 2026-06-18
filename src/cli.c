@@ -63,7 +63,7 @@ void parseCLI(char command[], int *argc, char *argv[]){
     *argc = argcp;
 }
 
-void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size){
+void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size, int *hasFreeIndex){
     int argc = 0;
     int value = 0;
     int sign = 0;
@@ -77,7 +77,7 @@ void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size){
 
     for (int i = 0; i < sizeCommands; i++) {
         if (strcmp(commands[i].name, argv[0]) == 0) {
-            commands[i].func(DS, DS_size, argv[1], value);
+            commands[i].func(DS, DS_size, argv[1], value, hasFreeIndex);
             sign = 1;
         }
     }
@@ -88,6 +88,7 @@ void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size){
         byeCLI(isExit);
     } else if (!sign) {
         puts("Error: invalid command");
+        printf(">> ");
     } else {
         printf(">> ");
     }

@@ -13,13 +13,15 @@ int main() {
 
     int stackDS_size = 0;
     //int queueDS_size = 0; 
+    
+    char hasFreeIndex[3] = {0, 0, 0};
 
     while (!isExit){
         initCLI(); 
         while (!isExit) {
             fgets(command, sizeof(command), stdin);
             command[strcspn(command, "\n")] = '\0';
-            commandCLI(&isExit, command, stackDS, &stackDS_size);
+            commandCLI(&isExit, command, stackDS, &stackDS_size, &hasFreeIndex);
         }
     }
 
