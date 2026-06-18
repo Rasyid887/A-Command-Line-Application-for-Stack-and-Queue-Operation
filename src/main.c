@@ -14,7 +14,7 @@ int main() {
     int stackDS_size = 0;
     //int queueDS_size = 0; 
     
-    char hasFreeIndex[3] = {0, 0, 0};
+    char hasFreeIndex[3] = {0, 0, 0}; //TBU
 
     while (!isExit){
         initCLI(); 

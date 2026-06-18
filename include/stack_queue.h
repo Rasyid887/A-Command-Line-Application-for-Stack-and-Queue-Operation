@@ -10,11 +10,15 @@ typedef struct Node {
 } Node;
 
 typedef struct LinearDS {
+    char name[MAX_DS_NAME];
     int size;
     int sizeMax;
-    Node *head;
-    Node *tail;
     int isStack;
+    struct LinearDS *next;
+    struct LinearDS *prev;
+    Node *head;
+    /* Used only in queue */
+    Node *tail;
 } LinearDS;
 
 typedef struct NamedLinearDS {

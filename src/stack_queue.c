@@ -156,7 +156,7 @@ void display(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFr
     printf("\n");
 }
 
-void initStack(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
+void initStack(int *DS_size, char name[], int value, int *hasFreeIndex){
     (void)value;
 
     int index = findDS(DS, DS_size, name);
