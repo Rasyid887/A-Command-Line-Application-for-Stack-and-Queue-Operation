@@ -33,21 +33,21 @@ void push(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index == -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
     
     if (!isSizeValid(ds)) {
-        printf("Error: data structure is full, can't entry value %d\n", value);
+        printf("\n  Error: data structure is full, can't entry value %d\n\n", value);
         return;
     }
 
     Node *node = malloc(sizeof(Node));
 
     if (node == NULL) {
-        puts("Error: invalid process in creating malloc.");
+        puts("\n  Error: invalid process in creating malloc.\n");
         return;
     }
 
@@ -81,14 +81,14 @@ void pop(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index == -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
 
     if (isEmpty(ds)) {
-        puts("Error: empty data");
+        puts("\n  Error: empty data\n");
         return;
     }
     
@@ -107,18 +107,18 @@ void peek(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index == -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
 
     if (isEmpty(ds)) {
-        puts("Error: empty data");
+        puts("\n  Error: empty data\n");
         return;
     }
 
-    printf("The head value is %d\n", ds->head->value);
+    printf("\n  The head value is %d\n\n", ds->head->value);
 }
 
 void display(NamedLinearDS *DS, int *size, char name[], int value){
@@ -127,32 +127,32 @@ void display(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index == -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     LinearDS *ds = DS[index].ds;
     
     if (isEmpty(ds)) {
-        puts("Error: empty data");
+        puts("\n  Error: empty data\n");
         return;
     }
     
     Node *node = ds->head;
 
-    printf("The values are ");
+    printf("\n  The values are ");
     for (int i = 0; i < ds->size; i++) {
         printf("%d ", node->value);
         node = node->next;
     }
-    printf("\n");
+    printf("\n\n");
 }
 
 void deinit(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index == -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
@@ -180,19 +180,19 @@ void initStack(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index != -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     if (*size >= MAX_DS_SIZE) {
-        puts("Error: memory is full");
+        puts("\n  Error: memory is full\n");
         return;
     }
 
     LinearDS *stack = malloc(sizeof(LinearDS));
      
     if (stack == NULL) {
-        puts("Error: invalid process in creating malloc.");
+        puts("\n  Error: invalid process in creating malloc.\n");
         return;
     }
 
@@ -212,24 +212,24 @@ void initStackWithMax(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index != -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
     
     if (*size >= MAX_DS_SIZE) {
-        puts("Error: stack memory is full");
+        puts("\n  Error: stack memory is full\n");
         return;
     }
 
     if (value == 0) {
-        puts("Error: invalid value");
+        puts("\n  Error: invalid value\n");
         return;
     }
 
     LinearDS *stack = malloc(sizeof(LinearDS));
     
     if (stack == NULL) {
-        puts("Error: invalid process in creating malloc.");
+        puts("\n  Error: invalid process in creating malloc.\n");
         return;
     }
     
@@ -251,19 +251,19 @@ void initQueue(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index != -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     if (*size >= MAX_DS_SIZE) {
-        puts("Error: queue memory is full");
+        puts("\n  Error: queue memory is full\n");
         return;
     }
 
     LinearDS *queue = malloc(sizeof(LinearDS));
      
     if (queue == NULL) {
-        puts("Error: invalid process in creating malloc.");
+        puts("\n  Error: invalid process in creating malloc.\n");
         return;
     }
 
@@ -283,24 +283,24 @@ void initQueueWithMax(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
     if (index != -1) {
-        puts("Error: invalid data structure's name");
+        puts("\n  Error: invalid data structure's name\n");
         return;
     }
 
     if (*size >= MAX_DS_SIZE) {
-        puts("Error: queue memory is full");
+        puts("\n  Error: queue memory is full\n");
         return;
     }
 
     if (value == 0) {
-        puts("Error: invalid value");
+        puts("\n  Error: invalid value\n");
         return;
     }
 
     LinearDS *queue = malloc(sizeof(LinearDS));
      
     if (queue == NULL) {
-        puts("Error: invalid process in creating malloc.");
+        puts("\n  Error: invalid process in creating malloc.\n");
         return;
     }
 

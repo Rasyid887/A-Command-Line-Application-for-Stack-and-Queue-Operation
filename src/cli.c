@@ -8,6 +8,7 @@ NamedCommand commands[] = {
     //{"list", list},
     {push, "push", "push <name> <value>", "Push value to data strcuture"},
     {pop, "pop", "pop <name>", "Pop head value from data strcuture"},
+    {peek, "peek", "peek <name>", "Show head value from data strcuture"},
     {display, "display", "display <name>", "Display all value"},
     {initStack, "initStack", "initStack <name>", "Create stack"},
     {initStackWithMax, "initStackWithMax", "initStackWithMax <name> <value>", "Create stack with maximum size"},
@@ -35,13 +36,14 @@ EXIT:
     exitCommand[strcspn(exitCommand, "\n")] = '\0';
 
     if ((strcmp(exitCommand, "Y") == 0) || (strcmp(exitCommand, "y") == 0)) {
-        puts("\nThank You!\n");
+        puts("\n  Thank You!\n");
         
         *isExit = 1;
     } else if ((strcmp(exitCommand, "N") == 0) || (strcmp(exitCommand, "n") == 0)) {
+        printf(">> ");
         return;
     } else {
-        puts("Invalid input");
+        printf("Invalid input. ");
         goto EXIT;
     }    
 }
@@ -88,7 +90,7 @@ void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *size){
     } else if (strcmp(argv[0], "bye") == 0) {
         byeCLI(isExit);
     } else if (!sign) {
-        puts("Error: invalid command");
+        puts("\n  Error: invalid command\n");
         printf(">> ");
     } else {
         printf(">> ");
