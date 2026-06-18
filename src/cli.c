@@ -5,7 +5,7 @@
 
 NamedCommand commands[] = {
     {help, "help", "help", "Show available commands"},
-    //{"list", list},
+    {info, "info", "info", "Show available data structures"},
     {push, "push", "push <name> <value>", "Push value to data strcuture"},
     {pop, "pop", "pop <name>", "Pop head value from data strcuture"},
     {peek, "peek", "peek <name>", "Show head value from data strcuture"},

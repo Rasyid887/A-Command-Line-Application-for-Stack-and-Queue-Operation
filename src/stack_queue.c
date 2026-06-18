@@ -19,6 +19,10 @@ int isSizeValid(LinearDS *data){
     }
 }
 
+int isLenValid(char name[]){
+    return strlen(name) < 15;
+}
+
 int findDS(NamedLinearDS *DS, int *size, char name[]){
     for (int i = 0; i < *size; i++) {
         if (strcmp(DS[i].name, name) == 0) {
@@ -148,6 +152,34 @@ void display(NamedLinearDS *DS, int *size, char name[], int value){
     printf("\n\n");
 }
 
+void info(NamedLinearDS *DS, int *size, char name[], int value){
+    (void)name;
+    (void)value; 
+    
+    char type[10];
+    char max[10];
+
+    printf("\n");
+    printf("  %-20s %-20s %-20s %s\n", "Name", "Type", "Size", "Max");
+    printf("  -------------------------------------------------------------------------\n");
+    for (int i = 0; i < *size; i++) {
+        if (DS[i].ds->isStack) {
+            strcpy(type, "Stack");
+        } else {
+            strcpy(type, "Queue");
+        }
+
+        if (DS[i].ds->sizeMax) {
+            sprintf(max, "%d", DS[i].ds->sizeMax);
+        } else {
+            strcpy(max, "-");
+        }
+        
+        printf("  %-20s %-20s %-20d %s\n", DS[i].name, type, DS[i].ds->size, max);
+    }
+    printf("\n\n");
+}
+
 void deinit(NamedLinearDS *DS, int *size, char name[], int value){
     int index = findDS(DS, size, name);
 
@@ -176,6 +208,11 @@ void deinit(NamedLinearDS *DS, int *size, char name[], int value){
 
 void initStack(NamedLinearDS *DS, int *size, char name[], int value){
     (void)value;
+
+    if (!isLenValid(name)) {
+        puts("\n  Error: to long data structure's name\n");
+        return;
+    }
 
     int index = findDS(DS, size, name);
 
@@ -209,6 +246,11 @@ void initStack(NamedLinearDS *DS, int *size, char name[], int value){
 }
 
 void initStackWithMax(NamedLinearDS *DS, int *size, char name[], int value){
+    if (!isLenValid(name)) {
+        puts("\n  Error: to long data structure's name\n");
+        return;
+    }
+
     int index = findDS(DS, size, name);
 
     if (index != -1) {
@@ -247,6 +289,11 @@ void initStackWithMax(NamedLinearDS *DS, int *size, char name[], int value){
 
 void initQueue(NamedLinearDS *DS, int *size, char name[], int value){
     (void)value;
+    
+    if (!isLenValid(name)) {
+        puts("\n  Error: to long data structure's name\n");
+        return;
+    }
 
     int index = findDS(DS, size, name);
 
@@ -280,6 +327,11 @@ void initQueue(NamedLinearDS *DS, int *size, char name[], int value){
 }
 
 void initQueueWithMax(NamedLinearDS *DS, int *size, char name[], int value){
+    if (!isLenValid(name)) {
+        puts("\n  Error: to long data structure's name\n");
+        return;
+    }
+
     int index = findDS(DS, size, name);
 
     if (index != -1) {

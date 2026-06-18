@@ -25,6 +25,7 @@ typedef struct NamedLinearDS {
 int isEmpty(LinearDS *data);
 int isHasMax(LinearDS *data);
 int isSizeValid(LinearDS *data);
+int isLenValid(char name[]);
 
 int findDS(NamedLinearDS *DS, int *size, char name[]);
 
@@ -32,6 +33,7 @@ void push(NamedLinearDS *DS, int *size, char name[], int value);
 void pop(NamedLinearDS *DS, int *size, char name[], int value);
 void peek(NamedLinearDS *DS, int *size, char name[], int value);
 void display(NamedLinearDS *DS, int *size, char name[], int value);
+void info(NamedLinearDS *DS, int *size, char name[], int value);
 void deinit(NamedLinearDS *DS, int *size, char name[], int value);
 
 /* Stack */
