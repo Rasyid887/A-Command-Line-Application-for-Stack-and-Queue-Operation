@@ -4,25 +4,24 @@
 #include "cli.h"
 
 NamedCommand commands[] = {
-    //{"help", help},
+    {help, "help", "help", "Show available commands"},
     //{"list", list},
-    {"push", push},
-    {"pop", pop},
-    {"peek", peek},
-    {"display", display},
-    {"initStack", initStack},
-    {"initStackWithMax", initStackWithMax},
-    {"initQueue", initQueue},
-    {"initQueueWithMax", initQueueWithMax},
-    {"deinit", deinit},
+    {push, "push", "push <name> <value>", "Push value to data strcuture"},
+    {pop, "pop", "pop <name>", "Pop head value from data strcuture"},
+    {display, "display", "display <name>", "Display all value"},
+    {initStack, "initStack", "initStack <name>", "Create stack"},
+    {initStackWithMax, "initStackWithMax", "initStackWithMax <name> <value>", "Create stack with maximum size"},
+    {initQueue, "initQueue", "initQueue <name>", "Create queue"},
+    {initQueueWithMax, "initQueueWithMax", "initQueueWithMax <name> <value>", "Create queue with maximum size"},
+    {deinit, "deinit", "deinit <name>", "Delete data structure"},
 };
 
 int sizeCommands = sizeof(commands) / sizeof(commands[0]);
 
 void initCLI(){
-    puts("============================================");
-    puts("===============   WELCOME   ================");
-    puts("============================================");
+    puts("==========================================================================");
+    puts("==============================   WELCOME   ===============================");
+    puts("==========================================================================");
     printf("\n");
     printf(">> ");
 }
@@ -49,6 +48,7 @@ EXIT:
 
 void byeCLI(int *isExit){
     *isExit = 1;
+    printf("\n");
 }
 
 void parseCLI(char command[], int *argc, char *argv[]){
@@ -93,4 +93,21 @@ void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *size){
     } else {
         printf(">> ");
     }
+}
+
+void help(NamedLinearDS *DS, int *size, char name[], int value){
+    (void)DS;
+    (void)size;
+    (void)name;
+    (void)value;
+    
+    printf("\n");
+    printf("  %-20s %-35s %s\n", "Command", "Usage", "Description");
+    printf("  -------------------------------------------------------------------------\n");
+    for (int i = 0; i < sizeCommands; i++) {
+        printf("  %-20s %-35s %s\n", commands[i].name, commands[i].usage, commands[i].desc);
+    }
+    printf("  %-20s %-35s %s\n", "exit", "exit", "Exit from program");
+    printf("  %-20s %-35s %s\n", "bye", "bye", "Direct exit from program");
+    printf("\n\n");
 }

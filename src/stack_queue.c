@@ -30,11 +30,6 @@ int findDS(NamedLinearDS *DS, int *size, char name[]){
 }
 
 void push(NamedLinearDS *DS, int *size, char name[], int value){ 
-    if (value == 0) { //TODO: perbaiki ini errornya ketika kosong, bukan nol
-        puts("Error: invalid value");
-        return;
-    }
-    
     int index = findDS(DS, size, name);
 
     if (index == -1) {
