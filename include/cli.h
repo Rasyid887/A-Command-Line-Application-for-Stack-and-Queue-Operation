@@ -3,7 +3,7 @@
 
 #include "stack_queue.h"
 
-typedef void (*funcCommand)(NamedLinearDS *, int *, char *, int, int *);
+typedef void (*funcCommand)(NamedLinearDS *, int *, char *, int);
 
 typedef struct NamedCommand {
     char name[30];
@@ -13,6 +13,6 @@ typedef struct NamedCommand {
 void initCLI();
 void exitCLI();
 void parseCLI(char command[], int *argc, char *argv[]);
-void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size, int *hasFreeIndex);
+void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *size);
 
 #endif

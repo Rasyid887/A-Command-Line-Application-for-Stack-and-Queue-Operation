@@ -14,7 +14,7 @@ NamedCommand commands[] = {
     {"initStackWithMax", initStackWithMax},
     {"initQueue", initQueue},
     {"initQueueWithMax", initQueueWithMax},
-    {"delete", del},
+    {"deinit", deinit},
 };
 
 int sizeCommands = sizeof(commands) / sizeof(commands[0]);
@@ -53,7 +53,6 @@ void byeCLI(int *isExit){
 
 void parseCLI(char command[], int *argc, char *argv[]){
     int argcp = 0;
-
     char *token = strtok(command, " ");
 
     while (token != NULL) {
@@ -63,21 +62,23 @@ void parseCLI(char command[], int *argc, char *argv[]){
     *argc = argcp;
 }
 
-void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *DS_size, int *hasFreeIndex){
+void commandCLI(int *isExit, char command[], NamedLinearDS *DS, int *size){
+    char *argv[10];
     int argc = 0;
     int value = 0;
     int sign = 0;
-    char *argv[10];
     
     parseCLI(command, &argc, argv);
 
     if (argc == 3) {
         value = atoi(argv[2]);
+    } else if (argc > 3) {
+        sign = 1;
     }
 
     for (int i = 0; i < sizeCommands; i++) {
         if (strcmp(commands[i].name, argv[0]) == 0) {
-            commands[i].func(DS, DS_size, argv[1], value, hasFreeIndex);
+            commands[i].func(DS, size, argv[1], value);
             sign = 1;
         }
     }

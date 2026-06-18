@@ -19,8 +19,8 @@ int isSizeValid(LinearDS *data){
     }
 }
 
-int findDS(NamedLinearDS *DS, int *DS_size, char name[]){
-    for (int i = 0; i < *DS_size; i++) {
+int findDS(NamedLinearDS *DS, int *size, char name[]){
+    for (int i = 0; i < *size; i++) {
         if (strcmp(DS[i].name, name) == 0) {
             return i;
         }
@@ -29,13 +29,13 @@ int findDS(NamedLinearDS *DS, int *DS_size, char name[]){
     return -1;
 }
 
-void push(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){ 
-    if (value == 0) {
+void push(NamedLinearDS *DS, int *size, char name[], int value){ 
+    if (value == 0) { //TODO: perbaiki ini errornya ketika kosong, bukan nol
         puts("Error: invalid value");
         return;
     }
     
-    int index = findDS(DS, DS_size, name);
+    int index = findDS(DS, size, name);
 
     if (index == -1) {
         puts("Error: invalid data structure's name");
@@ -80,11 +80,10 @@ void push(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeI
     ds->size++;
 }
 
-void pop(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){ 
+void pop(NamedLinearDS *DS, int *size, char name[], int value){ 
     (void)value;
-    (void)hasFreeIndex;
 
-    int index = findDS(DS, DS_size, name);
+    int index = findDS(DS, size, name);
 
     if (index == -1) {
         puts("Error: invalid data structure's name");
@@ -107,11 +106,10 @@ void pop(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIn
     ds->size--;
 }
 
-void peek(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
+void peek(NamedLinearDS *DS, int *size, char name[], int value){
     (void)value;
-    (void)hasFreeIndex;
 
-    int index = findDS(DS, DS_size, name);
+    int index = findDS(DS, size, name);
 
     if (index == -1) {
         puts("Error: invalid data structure's name");
@@ -128,11 +126,10 @@ void peek(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeI
     printf("The head value is %d\n", ds->head->value);
 }
 
-void display(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
+void display(NamedLinearDS *DS, int *size, char name[], int value){
     (void)value;
-    (void)hasFreeIndex;
 
-    int index = findDS(DS, DS_size, name);
+    int index = findDS(DS, size, name);
 
     if (index == -1) {
         puts("Error: invalid data structure's name");
@@ -156,18 +153,44 @@ void display(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFr
     printf("\n");
 }
 
-void initStack(int *DS_size, char name[], int value, int *hasFreeIndex){
-    (void)value;
-
-    int index = findDS(DS, DS_size, name);
+void deinit(NamedLinearDS *DS, int *size, char name[], int value){
+    int index = findDS(DS, size, name);
 
     if (index == -1) {
         puts("Error: invalid data structure's name");
         return;
     }
 
-    if (*DS_size >= MAX_DS_SIZE) {
-        puts("Error: stack memory is full");
+    LinearDS *ds = DS[index].ds;
+
+    while (!isEmpty(ds)) {
+        pop(DS, size, name, value);
+    }
+
+    free(ds);
+
+    DS[index].name[0] = '\0';
+    DS[index].ds = NULL;
+
+    for (int i = index; i < *size; i++) {
+        DS[i] = DS[i+1];
+    }
+
+    (*size)--;
+}
+
+void initStack(NamedLinearDS *DS, int *size, char name[], int value){
+    (void)value;
+
+    int index = findDS(DS, size, name);
+
+    if (index != -1) {
+        puts("Error: invalid data structure's name");
+        return;
+    }
+
+    if (*size >= MAX_DS_SIZE) {
+        puts("Error: memory is full");
         return;
     }
 
@@ -180,25 +203,25 @@ void initStack(int *DS_size, char name[], int value, int *hasFreeIndex){
 
     stack->size = 0;
     stack->sizeMax = 0;
+    stack->isStack = 1;
     stack->head = NULL;
     stack->tail = NULL;
-    stack->isStack = 1;
     
-    strcpy(DS[*DS_size].name, name);
-    DS[*DS_size].ds = stack;
+    strcpy(DS[*size].name, name);
+    DS[*size].ds = stack;
 
-    (*DS_size)++;
+    (*size)++;
 }
 
-void initStackWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
-    int index = findDS(DS, DS_size, name);
+void initStackWithMax(NamedLinearDS *DS, int *size, char name[], int value){
+    int index = findDS(DS, size, name);
 
-    if (index == -1) {
+    if (index != -1) {
         puts("Error: invalid data structure's name");
         return;
     }
     
-    if (*DS_size >= MAX_DS_SIZE) {
+    if (*size >= MAX_DS_SIZE) {
         puts("Error: stack memory is full");
         return;
     }
@@ -217,27 +240,27 @@ void initStackWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value, i
     
     stack->size = 0;
     stack->sizeMax = value;
+    stack->isStack = 1;
     stack->head = NULL;
     stack->tail = NULL;
-    stack->isStack = 1;
     
-    strcpy(DS[*DS_size].name, name);
-    DS[*DS_size].ds = stack;
+    strcpy(DS[*size].name, name);
+    DS[*size].ds = stack;
 
-    (*DS_size)++;    
+    (*size)++;    
 }
 
-void initQueue(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
+void initQueue(NamedLinearDS *DS, int *size, char name[], int value){
     (void)value;
 
-    int index = findDS(DS, DS_size, name);
+    int index = findDS(DS, size, name);
 
-    if (index == -1) {
+    if (index != -1) {
         puts("Error: invalid data structure's name");
         return;
     }
 
-    if (*DS_size >= MAX_DS_SIZE) {
+    if (*size >= MAX_DS_SIZE) {
         puts("Error: queue memory is full");
         return;
     }
@@ -251,25 +274,25 @@ void initQueue(NamedLinearDS *DS, int *DS_size, char name[], int value, int *has
 
     queue->size = 0;
     queue->sizeMax = 0;
+    queue->isStack = 0;
     queue->head = NULL;
     queue->tail = NULL;
-    queue->isStack = 0;
     
-    strcpy(DS[*DS_size].name, name);
-    DS[*DS_size].ds = queue;
+    strcpy(DS[*size].name, name);
+    DS[*size].ds = queue;
 
-    (*DS_size)++;
+    (*size)++;
 }
 
-void initQueueWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
-    int index = findDS(DS, DS_size, name);
+void initQueueWithMax(NamedLinearDS *DS, int *size, char name[], int value){
+    int index = findDS(DS, size, name);
 
-    if (index == -1) {
+    if (index != -1) {
         puts("Error: invalid data structure's name");
         return;
     }
 
-    if (*DS_size >= MAX_DS_SIZE) {
+    if (*size >= MAX_DS_SIZE) {
         puts("Error: queue memory is full");
         return;
     }
@@ -288,34 +311,12 @@ void initQueueWithMax(NamedLinearDS *DS, int *DS_size, char name[], int value, i
 
     queue->size = 0;
     queue->sizeMax = value;
+    queue->isStack = 0;
     queue->head = NULL;
     queue->tail = NULL;
-    queue->isStack = 0;
     
-    strcpy(DS[*DS_size].name, name);
-    DS[*DS_size].ds = queue;
+    strcpy(DS[*size].name, name);
+    DS[*size].ds = queue;
 
-    (*DS_size)++;
-}
-
-void del(NamedLinearDS *DS, int *DS_size, char name[], int value, int *hasFreeIndex){
-    int index = findDS(DS, DS_size, name);
-
-    if (index == -1) {
-        puts("Error: invalid data structure's name");
-        return;
-    }
-
-    LinearDS *ds = DS[index].ds;
-
-    while (!isEmpty(ds)) {
-        pop(DS, DS_size, name, value);
-    }
-
-    free(ds);
-
-    DS[index].name[0] = '\0';
-    DS[index].ds = NULL;
-
-    //TODO: butuh fungsi buat mengganti stackDS_size menjadi yang digunakan sekarang. Lalu memberi satu sinyal sehingga ketika init nanti ditentukan apakah dikembalikan ke DS_size seharusnya atau melakukan ++
+    (*size)++;
 }
