@@ -1,6 +1,6 @@
 # A Command-Line Application for Stack and Queue Operation
 
-Developed a command-line application in C for stack and queue operations, providing interactive management and manipulation of FIFO and LIFO data structures.
+A command-line-based application for implementing stack and queue data structures.
 
 # Installation
 
